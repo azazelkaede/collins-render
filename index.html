@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIT Engineering | Program Portal</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #1e293b;
+            --accent: #2ecc71;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(52, 152, 219, 0.15) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, rgba(46, 204, 113, 0.1) 0, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        /* HEADER LOGO STYLES */
+        .main-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            padding: 8px; /* Breathing room for the logo */
+            background: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin-bottom: 20px;
+            object-fit: contain; /* Ensures logo isn't stretched */
+        }
+        .main-logo:hover { transform: scale(1.05); }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .dept-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .dept-card:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* DEPT LOGO STYLES */
+        .dept-logo {
+            width: 75px;
+            height: 75px;
+            border-radius: 12px;
+            background: white;
+            padding: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            object-fit: contain; /* Ensures dept logo fits inside the square */
+            flex-shrink: 0;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .dept-logo:hover { transform: scale(1.1); }
+
+        .dept-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .description {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            min-height: 45px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-val {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        .btn-link {
+            margin-top: auto;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .fb-mini-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .fb-mini-btn:hover { color: var(--accent); }
+
+        @media (max-width: 480px) {
+            .container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="wit.png" 
+         alt="WIT Logo" 
+         class="main-logo" 
+         onclick="window.open('https://facebook.com/WITMain', '_blank')">
+    <h1 style="font-size: 2.2rem; margin-bottom: 8px; letter-spacing: -1px;">College of Engineering</h1>
+    <p style="color: #64748b; font-weight: 300;">Empowering the Future Through Technical Excellence</p>
+</header>
+
+<div class="container" id="deptContainer"></div>
+
+<script>
+    // UPDATED: Using actual image filenames for the logo property
+    const departments = [
+        {
+            name: "Information Technology",
+            logo: "it.jpg", 
+            fb: "https://www.facebook.com/wititdepartment",
+            desc: "Driving digital transformation through software development, networking, and data security.",
+            stats: [
+                { label: "Faculty", val: "20" },
+                { label: "Labs", val: "06" },
+                { label: "Employment", val: "100%" },
+                { label: "Focus", val: "Software" }
+            ]
+        },
+        {
+            name: "Computer Engineering",
+            logo: "cpe.jpg",
+            fb: "https://www.facebook.com/profile.php?id=100063727586759",
+            desc: "Bridging hardware and software with expertise in AI, Robotics, and Embedded Systems.",
+            stats: [
+                { label: "Engineers", val: "15" },
+                { label: "Tech Hubs", val: "03" },
+                { label: "Projects", val: "45+" },
+                { label: "Focus", val: "AI/IoT" }
+            ]
+        },
+        {
+            name: "Civil Engineering",
+            logo: "ce.jpg",
+            fb: "https://www.facebook.com/profile.php?id=61554177780820",
+            desc: "Designing and supervising the construction of essential infrastructure and urban systems.",
+            stats: [
+                { label: "Experts", val: "22" },
+                { label: "Ranking", val: "Top 10" },
+                { label: "Units", val: "05" },
+                { label: "Focus", val: "Structures" }
+            ]
+        },
+        {
+            name: "Electrical Engineering",
+            logo: "eee.jpg",
+            fb: "https://www.facebook.com/profile.php?id=100063736640024",
+            desc: "Powering the world through sustainable energy systems, electronics, and power distribution.",
+            stats: [
+                { label: "Faculty", val: "18" },
+                { label: "Specialty", val: "Power" },
+                { label: "Workshops", val: "04" },
+                { label: "Focus", val: "Renewables" }
+            ]
+        },
+        {
+            name: "Mechanical Engineering",
+            logo: "me.png",
+            fb: "https://www.facebook.com/profile.php?id=61578013298947",
+            desc: "Mastering the mechanics of machines, manufacturing, and thermal energy systems.",
+            stats: [
+                { label: "Mentors", val: "25" },
+                { label: "Machinery", val: "High-End" },
+                { label: "Placement", val: "98%" },
+                { label: "Focus", val: "Dynamics" }
+            ]
+        }
+    ];
+
+    const container = document.getElementById('deptContainer');
+
+    departments.forEach(dept => {
+        const card = document.createElement('div');
+        card.className = 'dept-card';
+        
+        let statsHtml = '';
+        dept.stats.forEach(s => {
+            statsHtml += `
+                <div class="stat-item">
+                    <span class="stat-val">${s.val}</span>
+                    <span class="stat-label">${s.label}</span>
+                </div>
+            `;
+        });
+
+        card.innerHTML = `
+            <div class="card-header">
+                <img src="${dept.logo}" class="dept-logo" alt="${dept.name}" title="Click for Facebook Page" onclick="window.open('${dept.fb}', '_blank')">
+                <div class="dept-name">${dept.name}</div>
+            </div>
+            <p class="description">${dept.desc}</p>
+            <div class="stats-grid">
+                ${statsHtml}
+            </div>
+            <div class="btn-link">
+                <a href="${dept.fb}" target="_blank" class="fb-mini-btn">
+                    Visit Official Page <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        `;
+        container.appendChild(card);
+    });
+</script>
+
+</body>
+</html>
